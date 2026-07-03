@@ -1,0 +1,66 @@
+/* Sandbox-only additions for the Weight Loss Treatment page redesign.
+   Scoped narrowly so nothing else on the site is affected. */
+
+.wl-page .wl-carousel {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.wl-page .wl-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+.wl-page .wl-carousel::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+.wl-page .wl-carousel-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  width: 280px;
+}
+@media (min-width: 640px) {
+  .wl-page .wl-carousel-item {
+    width: 320px;
+  }
+}
+
+.wl-page .wl-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.wl-page .wl-price-table th,
+.wl-page .wl-price-table td {
+  padding: 0.75rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.wl-page .wl-price-table thead th {
+  background: hsl(var(--secondary));
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.wl-page .wl-price-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.wl-page .wl-price-table tbody tr:nth-child(even) {
+  background: hsl(var(--secondary) / 0.4);
+}
+
+.wl-page .scroll-mt-24 {
+  scroll-margin-top: 6rem;
+}
+
+/* Sticky mobile booking bar: reserve space so the footer isn't hidden behind it,
+   and hide the bar on desktop (the compiled Tailwind bundle has no md:hidden rule). */
+@media (max-width: 767px) {
+  .wl-page {
+    padding-bottom: 56px;
+  }
+}
+@media (min-width: 768px) {
+  .wl-page .wl-mobile-cta {
+    display: none;
+  }
+}

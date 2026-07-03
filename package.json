@@ -1,0 +1,9 @@
+{
+  "name": "northumbriawaypharmacy-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Northumbria Way Pharmacy & Clinic website (static site + Vercel serverless API functions)",
+  "dependencies": {
+    "nodemailer": "^6.9.14"
+  }
+}
